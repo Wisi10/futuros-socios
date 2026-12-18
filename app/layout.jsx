@@ -1,3 +1,6 @@
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
+
 export const metadata = {
   title: 'Futuros Socios — Dashboard',
   description: 'Dashboard de inversion para socios de Futuros Sports Complex',
@@ -14,7 +17,7 @@ export default function RootLayout({ children }) {
     <html lang="es">
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#B8963E" />
+        <meta name="theme-color" content="#4d1a2a" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Futuros Socios" />
@@ -25,9 +28,9 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{
             __html: `
               body {
-                font-family: system-ui, -apple-system, sans-serif;
+                font-family: 'Inter Variable', Inter, system-ui, -apple-system, sans-serif;
                 -webkit-font-smoothing: antialiased;
-                background: #F5F0E8;
+                background: #f6f2ec;
                 color: #2C2C2C;
                 margin: 0;
               }
@@ -66,8 +69,8 @@ export default function RootLayout({ children }) {
               }
               input:focus {
                 outline: none;
-                border-color: #B8963E;
-                box-shadow: 0 0 0 3px rgba(184,150,62,0.15);
+                border-color: #4d1a2a;
+                box-shadow: 0 0 0 3px rgba(77,26,42,0.15);
               }
             `,
           }}

@@ -4,8 +4,8 @@
   "description": "Dashboard de inversion Futuros Sports Complex",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F5F0E8",
-  "theme_color": "#B8963E",
+  "background_color": "#f6f2ec",
+  "theme_color": "#4d1a2a",
   "orientation": "portrait",
   "icons": [
     {

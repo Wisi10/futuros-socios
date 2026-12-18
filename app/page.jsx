@@ -9,7 +9,7 @@ import React from 'react';
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, LineController, PointElement, ArcElement, Tooltip, Legend, Filler);
 
 // ─── Design System ──────────────────────────────────────────
-const T={bg:"#F5F0E8",bg2:"#EDE8DF",card:"#FFF",gold:"#B8963E",gd:"#8B6914",goldLight:"#C9A95A",brn:"#3D2B1F",ch:"#2C2C2C",mu:"#8C7E6F",dv:"#D4C9B8",gr:"#2E7D32",rd:"#B71C1C",mo:"'Courier New',monospace",se:"Georgia,serif",sa:"system-ui,-apple-system,sans-serif"};
+const T={bg:"#f6f2ec",bg2:"#efe8de",card:"#FFF",gold:"#4d1a2a",gd:"#8B6914",goldLight:"#B8963E",brn:"#3D2B1F",ch:"#2C2C2C",mu:"#8C7E6F",dv:"#D4C9B8",gr:"#2E7D32",rd:"#B71C1C",mo:"'Inter Variable',Inter,system-ui,sans-serif",se:"'Fraunces Variable',Fraunces,Georgia,serif",sa:"'Inter Variable',Inter,system-ui,-apple-system,sans-serif"};
 const PARTNER_MAP={'soukiwisam@gmail.com':'WISI','ramzi@futuros.app':'RAMZI','fvfc@futuros.app':'FVFC','donaldo@futuros.app':'DONALDO','gian@futuros.app':'GIAN','yuyo@futuros.app':'YUYO','david@futuros.app':'DAVID'};
 const MO=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const ease='cubic-bezier(0.25, 0.46, 0.45, 0.94)';
@@ -25,20 +25,20 @@ const pAmt=(d,key)=>d.partners?.[key]||0;
 
 // ─── Styles ─────────────────────────────────────────────────
 const S={
-  card:{background:T.card,borderRadius:16,padding:'1.25rem',boxShadow:'0 1px 4px rgba(0,0,0,0.03)',border:'0.5px solid rgba(212,201,184,0.4)'},
-  kpiCard:{background:T.card,borderRadius:16,padding:'1rem 1.1rem',boxShadow:'0 1px 4px rgba(0,0,0,0.03)',border:'0.5px solid rgba(212,201,184,0.4)'},
+  card:{background:T.card,borderRadius:20,padding:'1.25rem',boxShadow:'0 1px 4px rgba(0,0,0,0.03)'},
+  kpiCard:{background:T.card,borderRadius:20,padding:'1rem 1.1rem',boxShadow:'0 1px 4px rgba(0,0,0,0.03)'},
   mini:{background:T.bg,borderRadius:12,padding:10,textAlign:'center'},
   div:{margin:'32px 0'},
   lbl:{color:T.mu,fontSize:9,textTransform:'uppercase',letterSpacing:'2px',marginBottom:6,fontFamily:T.sa,fontWeight:500},
-  bigNum:{fontFamily:T.se,fontWeight:400,letterSpacing:'-0.3px',lineHeight:1},
-  mono:{fontFamily:T.mo,fontSize:12,color:T.mu},
-  moB:{fontFamily:T.mo,fontWeight:700,fontSize:12},
+  bigNum:{fontFamily:T.se,fontWeight:500,letterSpacing:'-0.3px',lineHeight:1},
+  mono:{fontFamily:T.mo,fontSize:12,color:T.mu,fontVariantNumeric:'tabular-nums'},
+  moB:{fontFamily:T.mo,fontWeight:600,fontSize:12,fontVariantNumeric:'tabular-nums'},
   row:{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'10px 0',borderBottom:`0.5px solid rgba(212,201,184,0.3)`},
 };
 
 const CO={responsive:true,maintainAspectRatio:false,animation:{duration:1000,easing:'easeOutQuart'},
-  plugins:{legend:{display:false},tooltip:{backgroundColor:'#FFF',titleColor:T.ch,bodyColor:T.mu,borderColor:T.dv,borderWidth:1,displayColors:false,cornerRadius:8,padding:10,titleFont:{family:'system-ui',size:11},bodyFont:{family:"'Courier New', monospace",size:11},callbacks:{label:c=>`$${c.raw?.toLocaleString()}`}}},
-  scales:{x:{grid:{color:'rgba(212,201,184,0.2)',drawBorder:false},ticks:{font:{family:'system-ui',size:10},color:T.mu}},y:{grid:{color:'rgba(212,201,184,0.2)',drawBorder:false},ticks:{font:{family:'system-ui',size:10},color:T.mu,callback:v=>`$${(v/1000).toFixed(0)}K`}}},
+  plugins:{legend:{display:false},tooltip:{backgroundColor:'#FFF',titleColor:T.ch,bodyColor:T.mu,borderColor:T.dv,borderWidth:1,displayColors:false,cornerRadius:8,padding:10,titleFont:{family:"'Inter Variable',Inter,system-ui",size:11},bodyFont:{family:"'Inter Variable',Inter,system-ui",size:11},callbacks:{label:c=>`$${c.raw?.toLocaleString()}`}}},
+  scales:{x:{grid:{color:'rgba(212,201,184,0.2)',drawBorder:false},ticks:{font:{family:"'Inter Variable',Inter,system-ui",size:10},color:T.mu}},y:{grid:{color:'rgba(212,201,184,0.2)',drawBorder:false},ticks:{font:{family:"'Inter Variable',Inter,system-ui",size:10},color:T.mu,callback:v=>`$${(v/1000).toFixed(0)}K`}}},
 };
 
 // ─── Badge component ────────────────────────────────────────
@@ -56,7 +56,7 @@ function Leg({items}){return <div style={{display:'flex',justifyContent:'center'
 class ErrorBoundary extends React.Component{
   constructor(p){super(p);this.state={error:null}}
   static getDerivedStateFromError(e){return{error:e}}
-  render(){if(this.state.error)return <div style={{...S.card,borderColor:T.rd,margin:16}}><div style={{...S.lbl,color:T.rd}}>ERROR</div><pre style={{fontSize:11,color:T.rd,fontFamily:T.mo,whiteSpace:'pre-wrap',margin:'8px 0'}}>{this.state.error?.message}</pre></div>;return this.props.children}
+  render(){if(this.state.error)return <div style={{...S.card,border:`1px solid ${T.rd}`,margin:16}}><div style={{...S.lbl,color:T.rd}}>ERROR</div><pre style={{fontSize:11,color:T.rd,fontFamily:T.mo,whiteSpace:'pre-wrap',margin:'8px 0'}}>{this.state.error?.message}</pre></div>;return this.props.children}
 }
 
 // ─── Login ──────────────────────────────────────────────────
@@ -141,7 +141,7 @@ function TabComplejo({data}){
   const abT=Object.values(ab).reduce((s,v)=>s+v,0);
   const aLbl={alquiler:'Alquiler',cumpleanos:'Cumpleaños',academia:'Academia',torneo:'Torneo',evento:'Evento',otro:'Otro'};
   const actLbl=k=>aLbl[k]||String(k).replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());
-  const aClr=['#B8963E','#3D2B1F','#D4C9B8','#8B6914','#8C7E6F','#A89A8A'];
+  const aClr=['#4d1a2a','#8B6914','#D4C9B8','#B8963E','#8C7E6F','#A89A8A'];
 
   // Historical
   const rev24=useMemo(()=>(historicalSales||[]).filter(s=>s.sale_date?.startsWith('2024')).reduce((s,r)=>s+(r.amount_paid||0),0),[historicalSales]);
@@ -154,7 +154,7 @@ function TabComplejo({data}){
   // Top clients
   const topClients=useMemo(()=>{const map={};yb.forEach(b=>{const n=b.client_name||'Sin nombre';if(!map[n])map[n]={name:n,rev:0,cnt:0};map[n].rev+=getPaid(b.id);map[n].cnt++});const sorted=Object.values(map).filter(c=>c.rev>0).sort((a,b)=>b.rev-a.rev);const top6=sorted.slice(0,6);const otros=sorted.slice(6);const os=otros.reduce((s,c)=>s+c.rev,0),oc=otros.reduce((s,c)=>s+c.cnt,0);if(os>0)top6.push({name:'Otros',rev:os,cnt:oc});return top6},[yb,paidByBooking]);
   const tcTotal=topClients.reduce((s,c)=>s+c.rev,0);
-  const tcClr=['#8B6914','#B8963E','#C4A95A','#D4C9B8','#DDD5C6','#E5DED2','#EDE8DF'];
+  const tcClr=['#4d1a2a','#8B6914','#B8963E','#C4A95A','#D4C9B8','#DDD5C6','#E5DED2'];
   const uniqueClients=useMemo(()=>new Set(yb.map(b=>b.client_name).filter(Boolean)).size,[yb]);
   const allCS=useMemo(()=>{const map={};yb.forEach(b=>{const n=b.client_name||'X';if(!map[n])map[n]={rev:0};map[n].rev+=getPaid(b.id)});return Object.values(map).filter(c=>c.rev>0).sort((a,b)=>b.rev-a.rev)},[yb,paidByBooking]);
   const top3p=tcTotal>0?allCS.slice(0,3).reduce((s,c)=>s+c.rev,0)/tcTotal*100:0;
@@ -176,7 +176,7 @@ function TabComplejo({data}){
         ].map((k,i)=>{
           const isPos=k.change?.startsWith('+');const isNeg=k.change?.startsWith('-');
           const changeColor=isPos?T.gr:isNeg?T.rd:T.mu;
-          return <div key={i} className="kpi-card card-hover" style={{background:T.card,borderRadius:12,border:`0.5px solid ${T.dv}`,padding:'12px 14px',boxShadow:'0 1px 4px rgba(0,0,0,0.03)'}}>
+          return <div key={i} className="kpi-card card-hover" style={{background:T.card,borderRadius:16,padding:'12px 14px',boxShadow:'0 1px 4px rgba(0,0,0,0.03)'}}>
             <div style={{fontSize:10,color:T.mu,textTransform:'uppercase',letterSpacing:'1px',fontFamily:T.sa,fontWeight:500}}>{k.label}</div>
             <div style={{...S.bigNum,fontSize:22,color:k.valueColor,marginTop:6}}>{k.value}</div>
             {k.change&&<div style={{fontSize:10,fontFamily:T.mo,color:changeColor,marginTop:4}}>{k.change} <span style={{color:T.mu}}>{k.changeLabel}</span></div>}
@@ -329,7 +329,7 @@ function TabParticipacion({data,partnerKey}){
 
   return <div>
     {/* Hero ROI */}
-    <div className="fade-up card-hover" style={{...S.card,borderLeft:`4px solid ${T.gold}`}}>
+    <div className="fade-up card-hover" style={S.card}>
       <div style={S.lbl}>ROI — MI PARTICIPACIÓN</div>
       <div style={{...S.bigNum,fontSize:36,color:T.gold,marginTop:8}}>{fmtPct(roiPct)}</div>
       <div style={{...S.mono,marginTop:8}}>{fmtE(totalDiv)} de {fmtE(invEur)}</div>
@@ -444,7 +444,7 @@ function TabProyecciones({data,partnerKey}){
     {inv>0&&<>
     {/* Scenarios — 3 column grid */}
     <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12}}>
-    {proj.map((s,i)=><div key={i} className="card-hover" style={{...S.card,padding:'1rem',borderLeft:`3px solid ${s.color}`,...(i===1?{border:`1.5px solid ${T.gold}`,borderLeft:`3px solid ${T.gold}`}:{})}}>
+    {proj.map((s,i)=><div key={i} className="card-hover" style={{...S.card,padding:'1rem',...(i===1?{border:`1.5px solid ${T.gold}`}:{})}}>
       <div style={{...S.lbl,fontSize:8,marginBottom:4}}>{s.name}</div>
       <div style={{...S.bigNum,fontSize:22,color:s.color}}>{fmtE(s.monthly)}<span style={{...S.mono,fontSize:10,fontWeight:400}}>/mes</span></div>
       <div style={{...S.mono,fontSize:9,marginTop:2,marginBottom:12}}>{s.desc}</div>
@@ -530,7 +530,7 @@ export default function Home(){
     </header>
     <main style={{maxWidth:1100,margin:'0 auto',padding:'24px 24px 80px'}}>
       {dl&&!data&&<div style={{display:'flex',flexDirection:'column',alignItems:'center',padding:'80px 0'}}><Loader2 size={20} className="animate-spin" style={{color:T.gold,marginBottom:12}}/><span style={{fontSize:12,color:T.mu,fontFamily:T.sa}}>Cargando datos...</span></div>}
-      {err&&<div style={{...S.card,borderColor:T.rd,textAlign:'center'}}><p style={{fontSize:12,color:T.rd,margin:0}}>{err}</p><button onClick={()=>fetchData(session.access_token)} style={{...S.mono,color:T.rd,background:'none',border:'none',textDecoration:'underline',cursor:'pointer',marginTop:8}}>Reintentar</button></div>}
+      {err&&<div style={{...S.card,border:`1px solid ${T.rd}`,textAlign:'center'}}><p style={{fontSize:12,color:T.rd,margin:0}}>{err}</p><button onClick={()=>fetchData(session.access_token)} style={{...S.mono,color:T.rd,background:'none',border:'none',textDecoration:'underline',cursor:'pointer',marginTop:8}}>Reintentar</button></div>}
       {data&&!dl&&<ErrorBoundary>
         {tab===0&&<TabComplejo data={data}/>}
         {tab===1&&<TabParticipacion data={data} partnerKey={pk}/>}
